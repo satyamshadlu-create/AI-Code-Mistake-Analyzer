@@ -1,0 +1,110 @@
+<%- include('partials/header') %>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Practice Recommendations</h1>
+    <p>Personalized suggestions based on your weak areas</p>
+  </div>
+
+  <% if (!hasData) { %>
+    <div class="empty-state large">
+      <div class="empty-icon">&#128218;</div>
+      <h2>No data available yet</h2>
+      <p>Submit some code for analysis first, and we'll generate personalized practice recommendations based on your mistakes.</p>
+      <a href="/code/submit" class="btn btn-primary">Submit Code</a>
+    </div>
+  <% } else { %>
+    <div class="practice-container">
+      <div class="practice-sidebar">
+        <h3>Your Weak Topics</h3>
+        <div class="weak-topics-list">
+          <% weakTopics.forEach((topic, index) => { %>
+            <div class="weak-topic-item">
+              <span class="topic-rank"><%= index + 1 %></span>
+              <span class="topic-name"><%= topic._id %></span>
+              <span class="topic-count"><%= topic.count %></span>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+
+      <div class="practice-main">
+        <% if (typeof aiError !== 'undefined' && aiError) { %>
+          <div class="alert alert-warning">
+            <p>Could not generate AI recommendations: <%= aiError %></p>
+            <p>Showing basic recommendations based on your weak topics.</p>
+          </div>
+        <% } %>
+
+        <% if (recommendations && recommendations.length > 0) { %>
+          <div class="recommendations-list">
+            <% recommendations.forEach((rec, index) => { %>
+              <div class="recommendation-card">
+                <div class="rec-header">
+                  <span class="rec-number"><%= index + 1 %></span>
+                  <h3><%= rec.topic %></h3>
+                  <span class="priority-badge <%= rec.priority %>"><%= rec.priority %> priority</span>
+                </div>
+                
+                <p class="rec-description"><%= rec.description %></p>
+
+                <% if (rec.exercises && rec.exercises.length > 0) { %>
+                  <div class="rec-section">
+                    <h4>&#127919; Suggested Exercises</h4>
+                    <ul class="exercise-list">
+                      <% rec.exercises.forEach(exercise => { %>
+                        <li><%= exercise %></li>
+                      <% }); %>
+                    </ul>
+                  </div>
+                <% } %>
+
+                <% if (rec.resources && rec.resources.length > 0) { %>
+                  <div class="rec-section">
+                    <h4>&#128214; Resources & Tips</h4>
+                    <ul class="resource-list">
+                      <% rec.resources.forEach(resource => { %>
+                        <li><%= resource %></li>
+                      <% }); %>
+                    </ul>
+                  </div>
+                <% } %>
+
+                <% if (rec.leetcodeQuestions && rec.leetcodeQuestions.length > 0) { %>
+                  <div class="rec-section leetcode-section">
+                    <h4>&#128187; LeetCode Practice Problems</h4>
+                    <div class="leetcode-list">
+                      <% rec.leetcodeQuestions.forEach(q => { %>
+                        <a href="<%= q.url %>" target="_blank" rel="noopener noreferrer" class="leetcode-item">
+                          <span class="leetcode-number">#<%= q.number %></span>
+                          <span class="leetcode-title"><%= q.title %></span>
+                          <span class="leetcode-difficulty <%= q.difficulty.toLowerCase() %>"><%= q.difficulty %></span>
+                        </a>
+                      <% }); %>
+                    </div>
+                  </div>
+                <% } %>
+              </div>
+            <% }); %>
+          </div>
+        <% } else { %>
+          <div class="basic-recommendations">
+            <h3>Focus Areas</h3>
+            <p>Based on your mistake history, here are the topics you should focus on:</p>
+            <div class="focus-areas">
+              <% weakTopics.forEach(topic => { %>
+                <div class="focus-area-card">
+                  <h4><%= topic._id %></h4>
+                  <p>You've made <%= topic.count %> mistake<%= topic.count !== 1 ? 's' : '' %> in this area.</p>
+                  <p>Review the fundamentals and practice more problems in this topic.</p>
+                </div>
+              <% }); %>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

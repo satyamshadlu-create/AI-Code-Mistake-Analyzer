@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' | ' : '' %>Code Mistake Analyzer</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">
+        <span class="brand-icon">&#60;/&#62;</span>
+        Code Analyzer
+      </a>
+      <ul class="nav-menu">
+        <% if (user) { %>
+          <li><a href="/dashboard" class="nav-link">Dashboard</a></li>
+          <li><a href="/code/submit" class="nav-link">Submit Code</a></li>
+          <li><a href="/code/history" class="nav-link">History</a></li>
+          <li><a href="/dashboard/practice" class="nav-link">Practice</a></li>
+          <li class="nav-user">
+            <span class="user-name"><%= user.username %></span>
+            <a href="/logout" class="nav-link logout-link">Logout</a>
+          </li>
+        <% } else { %>
+          <li><a href="/login" class="nav-link">Login</a></li>
+          <li><a href="/register" class="nav-link btn-nav">Register</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </nav>
+  <main class="main-content">
+    <%- include('messages') %>

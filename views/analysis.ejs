@@ -1,0 +1,100 @@
+<%- include('partials/header') %>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Analysis Result</h1>
+    <p>Submitted on <%= mistake.createdAt.toLocaleDateString() %> at <%= mistake.createdAt.toLocaleTimeString() %></p>
+  </div>
+
+  <div class="analysis-container">
+    <div class="analysis-meta">
+      <span class="badge badge-language"><%= mistake.language %></span>
+      <span class="badge badge-type"><%= mistake.analysis.mistakeType.replace(/_/g, ' ') %></span>
+      <span class="badge badge-difficulty <%= mistake.analysis.difficulty %>"><%= mistake.analysis.difficulty %></span>
+    </div>
+
+    <div class="analysis-section">
+      <h2>Problem Description</h2>
+      <div class="content-box">
+        <p><%= mistake.problemDescription %></p>
+      </div>
+    </div>
+
+    <div class="analysis-section">
+      <h2>Your Code</h2>
+      <div class="code-box">
+        <pre><code><%= mistake.code %></code></pre>
+      </div>
+    </div>
+
+    <% if (mistake.errorOutput) { %>
+    <div class="analysis-section">
+      <h2>Error Output</h2>
+      <div class="code-box error-box">
+        <pre><%= mistake.errorOutput %></pre>
+      </div>
+    </div>
+    <% } %>
+
+    <div class="analysis-results">
+      <h2 class="results-title">
+        <span class="results-icon">&#129302;</span>
+        AI Analysis
+      </h2>
+
+      <div class="result-card error-detected">
+        <h3>
+          <span class="card-icon">&#128270;</span>
+          Error Detected
+        </h3>
+        <p><%= mistake.analysis.errorDetected %></p>
+      </div>
+
+      <div class="result-card topic">
+        <h3>
+          <span class="card-icon">&#128218;</span>
+          Topic
+        </h3>
+        <p><strong><%= mistake.analysis.topic %></strong></p>
+      </div>
+
+      <div class="result-card explanation">
+        <h3>
+          <span class="card-icon">&#128161;</span>
+          Explanation
+        </h3>
+        <p><%= mistake.analysis.explanation %></p>
+      </div>
+
+      <% if (mistake.analysis.correctedCode) { %>
+      <div class="result-card corrected-code">
+        <h3>
+          <span class="card-icon">&#10004;</span>
+          Corrected Code
+        </h3>
+        <div class="code-box success-box">
+          <pre><code><%= mistake.analysis.correctedCode %></code></pre>
+        </div>
+      </div>
+      <% } %>
+
+      <div class="result-card learning-insight">
+        <h3>
+          <span class="card-icon">&#127891;</span>
+          Learning Insight
+        </h3>
+        <div class="insight-content">
+          <p><%= mistake.analysis.learningInsight %></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis-actions">
+      <a href="/code/submit" class="btn btn-primary">Submit Another</a>
+      <a href="/code/history" class="btn btn-secondary">View History</a>
+      <a href="/dashboard" class="btn btn-outline">Back to Dashboard</a>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
